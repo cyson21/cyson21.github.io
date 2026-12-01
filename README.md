@@ -9,8 +9,7 @@ Java·Spring 기반 API 개발·운영과 데이터 처리, 운영 안정화 경
 | 제출 자료 | 내용 | 다운로드 |
 |---|---|---|
 | 이력서 · 2쪽 | 회사별 담당 업무와 핵심 기여 요약 | [PDF](https://cyson21.github.io/downloads/resume.pdf) |
-| 경력기술서 · 3쪽 | 회사 실무의 서비스 맥락, 역할과 주요 기여 | [PDF](https://cyson21.github.io/downloads/career-description.pdf) |
-| 포트폴리오 | 실무 문제 해결 상세와 별도 개인 프로젝트의 코드·테스트 근거 | [HTML](https://cyson21.github.io/portfolio/index.html) |
+| 포트폴리오 | 실무 문제 해결 상세와 별도 개인 프로젝트의 코드·테스트 근거 | [웹](https://cyson21.github.io/portfolio/) |
 
 ## 개인 프로젝트 · 공개 구현
 
@@ -24,20 +23,20 @@ Java·Spring 기반 API 개발·운영과 데이터 처리, 운영 안정화 경
 
 ## 콘텐츠와 공개 경계
 
-현재 내용 원본·출력·검증 기록은 [콘텐츠 SoT](docs/content/current-sot.md)에서 관리합니다. 공통 경력 사실과 회사별 프로젝트는 site.ts에서 관리합니다. 이력서는 핵심 기여 요약, 경력기술서는 업무 맥락과 역할·기여, 포트폴리오는 실무 상세와 별도 개인 프로젝트 구현을 제공합니다. 개편본의 생성·PR·배포 상태는 SoT에서 구분합니다.
+[편집 기준](docs/content/current-sot.md)에 공통 경력·이력서·포트폴리오의 원본과 검증 이력을 정리했습니다.
 
 - 프로젝트 콘텐츠: `src/content/`
 - 경력·소개·기술 스택: `src/data/site.ts` (실무와 개인 프로젝트 기술 구분)
 - 경력 근거와 미확인 항목: `docs/content/career_profile.md`
 - 승인 자산 목록: `src/data/public-assets.json`
 - 공개 자산: `public/` 아래에서 승인 목록과 SHA-256이 일치하는 파일
-- 실무 사례와 개인 프로젝트의 구현 근거: `public/portfolio/index.html`
+- 실무 사례 원본: `src/data/professional-case-narratives.json`
 - 설계 결정: `docs/decisions/`
 - 제외 대상: 원본 일감, 로컬 경로, 전화번호, 비공개 이력서 원본
 
 공개 배포에서는 `PUBLIC_RELEASE=true`, `PUBLIC_SITE_URL`을 설정합니다. PDF 다운로드는 같은 배포에 포함된 `/downloads/resume.pdf`를 사용합니다. 사이트 URL은 경로, query, fragment, 인증 정보가 없는 공개 HTTPS origin이어야 합니다. 공개 모드가 아니면 페이지와 `robots.txt`를 검색 제외 상태로 유지합니다.
 
-통합 HTML은 프로젝트 Markdown과 별도로 관리하므로 문구 변경 시 두 파일을 함께 확인합니다. `generate:portfolio`의 기본 입력은 저장소의 통합 HTML이며 목차·화면 스타일을 다시 적용합니다. 외부 원본을 가져올 때만 `PORTFOLIO_HTML_SOURCE`를 지정합니다. 이력서 PDF는 `/resume/print/`에서 다시 생성하고, 공개 자산의 SHA-256도 `public-assets.json`에 반영합니다. 회사 실무 경력기술서는 같은 경력·사례 원본을 공유하며 `src/data/career-description.ts`에서 원인·판단·검증 근거를 확장합니다. `pnpm generate:career`는 `/resume/career/`에서 3쪽 PDF를 생성해 `public/downloads/career-description.pdf`에 저장합니다. [경력기술서 검토](docs/content/career-description-review.md)에 근거와 출력 범위를 기록합니다.
+`pnpm generate:portfolio`는 실무 사례 원본의 문안을 통합 HTML과 사례 화면에 반영합니다. 개인 프로젝트의 기술 설명을 바꿀 때는 프로젝트 Markdown과 통합 HTML의 관련 문구를 대조합니다. 이력서의 생성과 자산 해시 갱신은 [릴리스 런북](docs/release/runbook.md)을 따릅니다.
 
 ## 테마
 
@@ -73,7 +72,7 @@ PDF 생성 순서와 릴리스·되돌리기 기준은 [`docs/release/runbook.md
 
 ## 저장소 간 편집·생성·배포 순서
 
-경력 근거를 검토한 뒤 이 저장소의 `src/data/site.ts`, `src/data/career-description.ts`, 프로젝트 콘텐츠와 `public/portfolio/index.html`에서 공개 문안을 수정합니다. PDF에 영향을 주는 변경이면 생성·페이지 검토·승인 자산 해시 갱신까지 수행하고, PR 검사와 Pages 배포 결과를 확인합니다. 배포 뒤 `/downloads/`와 `/portfolio/index.html`을 다시 확인해야 외부 제출 자료 갱신이 완료됩니다.
+경력 근거를 검토한 뒤 [편집 기준](docs/content/current-sot.md)에 나오는 원본을 수정합니다. PDF에 영향을 주는 변경은 생성·페이지 검토·승인 자산 해시 갱신까지 수행합니다. PR 검사와 Pages 배포 뒤 해당 공개 URL과 이력서 PDF의 링크를 확인합니다.
 
 [공개 웹사이트](https://cyson21.github.io/)에서 최신 제출 자료와 포트폴리오를 확인할 수 있습니다. [GitHub 프로필](https://github.com/cyson21/cyson21)은 웹사이트와 공개 구현 저장소를 안내합니다.
 
