@@ -4449,6 +4449,7 @@ body{padding-top:0!important}
       </ul></nav>
     <article class="work-case" id="work-batch">
       <h3>배치 중복 실행 제어와 누락 모니터링</h3>
+      <p>이전 공개 기록 · <a href="/field-notes/batch-operations/">최신 실무 상세 보기</a></p>
       <p>여러 서버의 스케줄러가 같은 배치를 중복 실행했습니다. 실행된 작업의 기록만으로는 발행 자체가 빠진 배치와 발행 후 결과가 없는 배치를 구분하기 어려웠습니다.</p>
       <figure class="case-diagram" aria-labelledby="batch-diagram-title">
         <figcaption id="batch-diagram-title">배치 실행 제어와 누락 모니터링</figcaption>
@@ -4483,6 +4484,7 @@ body{padding-top:0!important}
     </article>
 <article class="work-case" id="work-purchase">
       <h3>주문·결제의 락 경합과 커밋 순서 조정</h3>
+      <p>이전 공개 기록 · <a href="/field-notes/order-payment/">최신 실무 상세 보기</a></p>
       <p>동시 요청에서 주문 저장·갱신의 락 경합이 발생했습니다. 결제 트랜잭션을 분리한 뒤에는 앞 단계의 상태가 커밋되기 전에 결제가 실행돼, 필요한 요청 상태를 읽지 못하는 문제가 QA에서 드러났습니다.</p>
       <figure class="case-diagram" aria-labelledby="purchase-diagram-title">
         <figcaption id="purchase-diagram-title">요청 상태 커밋과 결제 호출 순서</figcaption>
@@ -4514,6 +4516,7 @@ body{padding-top:0!important}
     </article>
 <article class="work-case" id="work-policy">
       <h3>저장 직전 상태 재검증과 후속 갱신 기준 통일</h3>
+      <p>이전 공개 기록 · <a href="/field-notes/settings-state/">최신 실무 상세 보기</a></p>
       <p>설정 화면을 연 뒤 관련 작업이 시작돼도 이전 상태를 기준으로 설정이 저장됐습니다. 설정 변경 허용 여부와 후속 데이터 갱신도 서로 다른 상태 기준을 사용했습니다.</p>
       <figure class="case-diagram case-diagram--decision" aria-labelledby="policy-diagram-title">
         <figcaption id="policy-diagram-title">최종 저장 요청에서 변경 여부 판단</figcaption>
@@ -4544,6 +4547,7 @@ body{padding-top:0!important}
     </article>
 <article class="work-case" id="work-identity">
       <h3>복합 식별자로 조회·삭제·페이지 집계 기준 통일</h3>
+      <p>이전 공개 기록 · <a href="/field-notes/group-records/">최신 실무 상세 보기</a></p>
       <p>한 사용자가 여러 그룹에 속할 수 있는데 사용자 ID만 비교해 서로 다른 행을 같은 대상으로 취급했습니다. 조회 후 필터링과 별도 합계 계산으로 페이지 목록과 총건수도 어긋났습니다.</p>
       <dl class="work-case-facts">
         <div><dt>담당 범위</dt><dd>삭제 대상 누락 원인 분석 · 식별자·컬렉션·조회 조건 수정</dd></div>
@@ -4554,6 +4558,7 @@ body{padding-top:0!important}
     </article>
 <article class="work-case" id="work-messaging">
       <h3>메시지 요청 접수와 결과 처리 분리</h3>
+      <p>이전 공개 기록 · <a href="/field-notes/message-delivery/">최신 실무 상세 보기</a></p>
       <p>기존 발송 호출은 RPC 응답을 5초간 기다린 뒤 응답이 없으면 실패로 기록했습니다. 대량 발송이 이 시간을 넘으면 실제 수신 여부와 관리자 화면의 실패 이력이 어긋났습니다.</p>
       <dl class="work-case-facts">
         <div><dt>담당 범위</dt><dd>메시징 타임아웃 대응 · 비동기 요청·결과 처리 분리 작업 참여</dd></div>
