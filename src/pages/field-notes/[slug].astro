@@ -1,37 +1,42 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { fieldNotes } from '../../data/field-notes';
+import { fieldNotePages } from '../../data/field-notes';
 
 export function getStaticPaths() {
-  return fieldNotes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+  return fieldNotePages.map((note) => ({ params: { slug: note.slug }, props: { note } }));
 }
 
 const { note } = Astro.props;
+const legacy = 'steps' in note ? note : undefined;
+const action = 'action' in note ? note.action : undefined;
 ---
 <BaseLayout editorial article title={note.title} description={note.summary}>
   <article class="editorial-frame editorial-inner editorial-note">
     <a class="editorial-back" href="/work/">실무 사례 목록</a>
     <header class="editorial-intro">
       <p class="editorial-note-meta">이엠캐스트 · 실무 사례</p>
-      <h1>{note.titleParts ? <><span class="editorial-title-phrase">{note.titleParts[0]}</span>{' '}<span class="editorial-title-phrase">{note.titleParts[1]}</span></> : note.title}</h1>
+      <h1>{'titleParts' in note && note.titleParts ? <><span class="editorial-title-phrase">{note.titleParts[0]}</span>{' '}<span class="editorial-title-phrase">{note.titleParts[1]}</span></> : note.title}</h1>
       <p>{note.summary}</p>
     </header>
 
     <div class="editorial-note-layout">
       <div class="editorial-note-copy">
-        <section aria-labelledby="note-problem">
+        {note.context && <section aria-labelledby="note-problem">
           <h2 id="note-problem">문제</h2>
           <p>{note.context}</p>
-        </section>
-        <section aria-labelledby="note-action">
+        </section>}
+        {(action || legacy) && <section aria-labelledby="note-action">
           <h2 id="note-action">내가 한 일</h2>
-          <p class="editorial-note-responsibility">{note.responsibility}</p>
-          <ul>{note.steps.map((step) => <li>{step}</li>)}</ul>
-        </section>
+          {action && <p>{action}</p>}
+          {legacy && <>
+            <p class="editorial-note-responsibility">{legacy.responsibility}</p>
+            <ul>{legacy.steps.map((step) => <li>{step}</li>)}</ul>
+          </>}
+        </section>}
         <section aria-labelledby="note-result">
           <h2 id="note-result">확인한 결과</h2>
           <p>{note.result}</p>
-          <p>{note.verification}</p>
+          {'verification' in note && <p>{note.verification}</p>}
         </section>
       </div>
       <figure class="editorial-flow">
@@ -47,7 +52,7 @@ const { note } = Astro.props;
     <nav class="editorial-note-links" aria-label="관련 페이지">
       <a href="/work/">전체 실무 사례 보기</a>
       <a href="/experience/">이엠캐스트 경력 보기</a>
-      <a href={note.evidencePath}>공개 사례의 근거와 확인 범위</a>
+      {note.evidencePath && <a href={note.evidencePath}>공개 사례의 근거와 확인 범위</a>}
     </nav>
   </article>
 </BaseLayout>
