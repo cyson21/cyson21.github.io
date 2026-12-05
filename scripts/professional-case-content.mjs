@@ -3,6 +3,14 @@ const model = JSON.parse(readFileSync(new URL('../src/data/professional-case-nar
 const cases = [...model.sheets.flatMap(sheet => sheet.cases), model.messaging];
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
+const currentDetailByAnchor = {
+  'work-batch': '/field-notes/batch-operations/',
+  'work-purchase': '/field-notes/order-payment/',
+  'work-policy': '/field-notes/settings-state/',
+  'work-identity': '/field-notes/group-records/',
+  'work-messaging': '/field-notes/message-delivery/',
+};
+
 const caseDiagrams = {
   'work-batch': `<figure class="case-diagram" aria-labelledby="batch-diagram-title">
         <figcaption id="batch-diagram-title">배치 실행 제어와 누락 모니터링</figcaption>
@@ -74,6 +82,7 @@ const caseDiagrams = {
 export function applyProfessionalNarratives(html) {
   const articles = cases.map(item => `<article class="work-case" id="${item.anchor}">
       <h3>${escape(item.title)}</h3>
+      <p>이전 공개 기록 · <a href="${currentDetailByAnchor[item.anchor]}">최신 실무 상세 보기</a></p>
       <p>${escape(item.context)}</p>
 ${caseDiagrams[item.anchor] ? `      ${caseDiagrams[item.anchor]}\n` : ''}      <dl class="work-case-facts">
         <div><dt>담당 범위</dt><dd>${escape(item.responsibility)}</dd></div>

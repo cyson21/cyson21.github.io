@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseReviewFlow from '../../components/CaseReviewFlow.astro';
 import { fieldNotePages } from '../../data/field-notes';
 
 export function getStaticPaths() {
@@ -36,23 +37,29 @@ const action = 'action' in note ? note.action : undefined;
         <section aria-labelledby="note-result">
           <h2 id="note-result">확인한 결과</h2>
           <p>{note.result}</p>
-          {'verification' in note && <p>{note.verification}</p>}
+        </section>
+        <section aria-labelledby="note-verification">
+          <h2 id="note-verification">확인한 범위</h2>
+          <p>{note.verification}</p>
         </section>
       </div>
-      <figure class="editorial-flow">
-        <figcaption>{note.flowTitle}</figcaption>
-        {note.flows.map(({ label, steps }) => (
-          <div class="editorial-flow-row">
-            {label && <p>{label}</p>}
-            <ol>{steps.map((step) => <li>{step}</li>)}</ol>
-          </div>
-        ))}
-      </figure>
+      {note.slug === 'order-payment' || note.slug === 'batch-operations' ? (
+        <CaseReviewFlow kind={note.slug} />
+      ) : (
+        <figure class="editorial-flow">
+          <figcaption>{note.flowTitle}</figcaption>
+          {note.flows.map(({ label, steps }) => (
+            <div class="editorial-flow-row">
+              {label && <p>{label}</p>}
+              <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+            </div>
+          ))}
+        </figure>
+      )}
     </div>
     <nav class="editorial-note-links" aria-label="관련 페이지">
       <a href="/work/">전체 실무 사례 보기</a>
       <a href="/experience/">이엠캐스트 경력 보기</a>
-      {note.evidencePath && <a href={note.evidencePath}>공개 사례의 근거와 확인 범위</a>}
     </nav>
   </article>
 </BaseLayout>

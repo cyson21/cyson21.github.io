@@ -39,16 +39,20 @@ const retainedCases: readonly CaseDisplay[] = [
   },
 ];
 
-const allNarratives = narratives.sheets.flatMap(({ cases }) => cases);
+const allNarratives = [...narratives.sheets.flatMap(({ cases }) => cases), narratives.messaging];
+
+function readNarrative(anchor: string) {
+  const narrative = allNarratives.find((item) => item.anchor === anchor);
+  if (!narrative) throw new Error('Missing public case: ' + anchor);
+  return narrative;
+}
 
 const retainedFieldNotes = retainedCases.map((display) => {
-  const narrative = allNarratives.find(({ anchor }) => anchor === display.anchor);
-  if (!narrative) throw new Error(`Missing public case: ${display.anchor}`);
+  const narrative = readNarrative(display.anchor);
   return {
     ...narrative,
     ...display,
     path: `/field-notes/${display.slug}/`,
-    evidencePath: `/portfolio/cases.html#${display.anchor}`,
   };
 });
 
@@ -60,7 +64,7 @@ interface FeaturedCase {
   action?: string;
   result: string;
   category: string;
-  evidencePath?: string;
+  verification: string;
   flows: readonly Flow[];
 }
 
@@ -74,7 +78,7 @@ const featuredCases: readonly FeaturedCase[] = [
     result: "주문 처리와 결제 요청의 트랜잭션 경계를 재구성했습니다. 동시 요청, 재시도, 결제 복구 경로의 동작을 검증하기 위한 테스트 케이스도 마련했습니다.",
     category: "동시성 · 트랜잭션",
     flows: [{ steps: ["주문별로 동시 요청 제어","결제에 필요한 요청 상태 먼저 커밋","결제 요청 및 완료 주문 재처리 방지"] }],
-    evidencePath: "/portfolio/cases.html#work-purchase",
+    verification: readNarrative('work-purchase').verification,
   },
   {
     slug: "batch-operations",
@@ -85,7 +89,7 @@ const featuredCases: readonly FeaturedCase[] = [
     result: "분산락 적용과 고객사별 통계 갱신 로직의 변경을 코드로 확인했습니다. 고객사별 락 제어, 통계 갱신 및 실행 누락 감지 기능은 각 개선 단계의 테스트 실행 결과를 통해 개별적으로 검증했습니다.",
     category: "배치 운영 · Redis",
     flows: [{ steps: ["배치 중복 실행 제어","고객사별 예정과 실행 기록 대조","미실행과 결과 미수신 구분"] }],
-    evidencePath: "/portfolio/cases.html#work-batch",
+    verification: "당시 운영 로그와 DB 기록에서 락 미획득과 실행 누락을 파악했습니다. 이후 배치별 락 설정, 고객사별 통계 갱신과 예정·실행 기록 대조 로직은 코드와 각 개선 단계의 테스트 실행 결과에서 확인했습니다. 운영 Slack 수신과 배포 후 효과는 확인 범위에 포함하지 않았습니다.",
   },
   {
     slug: "message-delivery",
@@ -96,7 +100,7 @@ const featuredCases: readonly FeaturedCase[] = [
     result: "요청 접수 단계에서 발송 성공 여부를 판정하지 않고, 별도로 전달되는 처리 결과를 기준으로 발송 이력을 갱신하는 구조를 구현했습니다.",
     category: "MSA · RabbitMQ",
     flows: [{ steps: ["발송 요청 접수","RabbitMQ로 요청과 결과 분리","결과를 기준으로 발송 이력 갱신"] }],
-    evidencePath: "/portfolio/cases.html#work-messaging",
+    verification: readNarrative('work-messaging').verification,
   },
   {
     slug: "elasticsearch-write",
@@ -105,6 +109,7 @@ const featuredCases: readonly FeaturedCase[] = [
     context: "Slack 알림을 받고 확인해 보니 디스크 공간이 부족해 새 데이터를 쓸 수 없었습니다.",
     result: "공간을 확보한 뒤 다시 저장되는 것을 확인했습니다.",
     category: "운영 장애 · Elasticsearch",
+    verification: "공간 확보 후 쓰기가 복구됐다는 내용은 당시 대응 경험을 바탕으로 정리했습니다. 운영 로그 원본을 별도로 확보해 대조한 범위는 아닙니다.",
     flows: [{ steps: ["CloudWatch → AWS SNS → Slack","디스크 공간 확보","데이터 쓰기 복구 확인"] }],
   },
   {
@@ -114,6 +119,7 @@ const featuredCases: readonly FeaturedCase[] = [
     action: "CodeDeploy와 Auto Scaling이 연동된 블루/그린 배포 환경을 운영했습니다.",
     result: "새 인스턴스가 제대로 뜨는지 상태와 로그를 점검했고, 운영 배포가 실패했을 때 자동 롤백이 실행되는 것을 확인했습니다.",
     category: "AWS · CodeDeploy",
+    verification: "배포 실패 시 자동 롤백이 실행됐다는 내용은 당시 운영에서 직접 확인한 경험을 바탕으로 정리했습니다. 배포 로그 원본을 별도로 확보해 대조한 범위는 아닙니다.",
     flows: [{ steps: ["CodeDeploy 블루/그린 배포","신규 인스턴스 상태 확인","배포 실패 시 자동 롤백"] }],
   },
 ];

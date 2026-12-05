@@ -1,0 +1,239 @@
+---
+interface Props {
+  kind: 'order-payment' | 'batch-operations';
+}
+const { kind } = Astro.props;
+---
+<figure class:list={["review-flow", kind === "order-payment" ? "review-flow--order" : "review-flow--batch"]} aria-labelledby="review-flow-title">
+  {kind === 'order-payment' ? (
+    <>
+      <figcaption id="review-flow-title">주문 정보 저장과 결제 처리 순서</figcaption>
+      <div class="review-flow-order">
+        <div class="review-flow-order-row review-flow-order-before">
+          <h2>변경 전 <span>· QA에서 관찰</span></h2>
+          <ol aria-label="변경 전 순서" role="list">
+            <li>결제 처리 시작</li>
+            <li>주문 정보 저장 완료</li>
+          </ol>
+        </div>
+        <div class="review-flow-order-row">
+          <h2>변경 후 <span>· 수정 코드 기준</span></h2>
+          <ol aria-label="변경 후 순서" role="list">
+            <li>주문 정보 저장 완료</li>
+            <li>결제 처리 시작</li>
+          </ol>
+        </div>
+      </div>
+    </>
+  ) : (
+    <>
+      <figcaption id="review-flow-title">배치 실행 제어와 누락 감지</figcaption>
+      <p class="batch-flow-scope">코드·테스트에서 확인한 흐름</p>
+
+      <section class="batch-flow-section" aria-labelledby="batch-lock-title">
+        <h2 id="batch-lock-title">중복 실행 방지</h2>
+        <p class="batch-flow-source">Redis 분산락 획득 여부</p>
+        <ul class="batch-flow-branches" aria-label="분산락 획득 여부에 따른 처리" role="list">
+          <li class="batch-flow-run"><span>획득</span><b>배치 실행</b></li>
+          <li><span>미획득</span><b>건너뜀</b></li>
+        </ul>
+      </section>
+
+      <section class="batch-flow-section" aria-labelledby="batch-monitor-title">
+        <h2 id="batch-monitor-title">누락 감지</h2>
+        <p class="batch-flow-source">예정 목록과 실행·결과 기록 대조</p>
+        <ul class="batch-flow-branches" aria-label="실행·결과 기록에 따른 누락 유형" role="list">
+          <li><span>실행 기록 없음</span><b>미실행</b></li>
+          <li><span>실행 기록만 있음</span><b>결과 미수신</b></li>
+        </ul>
+      </section>
+    </>
+  )}
+</figure>
+
+<style>
+  .review-flow {
+    padding-block: 15px;
+    border-block: 1px solid var(--editorial-rule);
+    color: var(--editorial-ink);
+  }
+
+  figcaption { font-size: 18px; font-weight: 690; line-height: 1.4; }
+  h2 { font-size: 16px; line-height: 1.4; font-weight: 680; }
+  p, li { font-size: 15px; line-height: 1.55; }
+  p { margin-top: 5px; }
+  strong { color: var(--editorial-green); font-weight: 720; }
+
+  .review-flow--order {
+    --timeline-paper: #f6f2e9;
+    --timeline-rail: #a7b0a5;
+    --timeline-arrow: #64756a;
+    background: var(--timeline-paper);
+    border: 0;
+    border-radius: 22px;
+    padding: clamp(19px, 2.5vw, 28px);
+  }
+
+  .review-flow-order { display: grid; gap: 24px; margin-top: 20px; }
+  .review-flow-order-row { --timeline-accent: #205d48; }
+  .review-flow-order-before { --timeline-accent: #914831; }
+  .review-flow-order h2 { color: var(--timeline-accent); }
+
+  .review-flow-order ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 11px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-flow-order ol::before,
+  .review-flow-order ol::after,
+  .review-flow-order li::before {
+    content: "";
+    position: absolute;
+  }
+
+  .review-flow-order ol::before {
+    inset-inline: 4% 5%;
+    top: 8px;
+    border-top: 1px solid var(--timeline-rail);
+  }
+
+  .review-flow-order ol::after {
+    inset-inline-end: 5%;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-block-start: 1.5px solid var(--timeline-arrow);
+    border-inline-end: 1.5px solid var(--timeline-arrow);
+    transform: rotate(45deg);
+  }
+
+  .review-flow-order li {
+    position: relative;
+    padding: 25px 4px 0;
+    text-align: center;
+    font-size: clamp(15px, 1.4vw, 17px);
+    font-weight: 630;
+  }
+
+  .review-flow-order li::before {
+    box-sizing: border-box;
+    inset-inline-start: calc(50% - 8px);
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--timeline-accent);
+    border-radius: 50%;
+    background: var(--timeline-paper);
+  }
+
+  .review-flow-order li:first-child { color: var(--timeline-accent); font-weight: 700; }
+  .review-flow-order li:first-child::before { background: var(--timeline-accent); }
+  .review-flow-order-before li + li::before { border-color: var(--timeline-arrow); }
+
+  .review-flow--batch {
+    --batch-rail: #a7b0a5;
+    --batch-run: #205d48;
+    --batch-check: #914831;
+    background: #f6f2e9;
+    border: 0;
+    border-radius: 22px;
+    padding: clamp(19px, 2.5vw, 28px);
+  }
+
+  .review-flow--batch .batch-flow-scope {
+    margin-top: 4px;
+    color: var(--editorial-copy);
+  }
+
+  .batch-flow-section { margin-top: 23px; }
+
+  .review-flow--batch .batch-flow-source {
+    position: relative;
+    margin-top: 9px;
+    padding-bottom: 20px;
+    font-weight: 630;
+    text-align: center;
+  }
+
+  .batch-flow-source::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 15px;
+    border-left: 1px solid var(--batch-rail);
+  }
+
+  .batch-flow-branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    list-style: none;
+  }
+
+  .batch-flow-branches::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 25%;
+    border-top: 1px solid var(--batch-rail);
+  }
+
+  .batch-flow-branches li {
+    --batch-accent: var(--batch-check);
+    position: relative;
+    min-width: 0;
+    padding: 26px 4px 0;
+    text-align: center;
+  }
+
+  .batch-flow-branches .batch-flow-run { --batch-accent: var(--batch-run); }
+
+  .batch-flow-branches li::before,
+  .batch-flow-branches li::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+  }
+
+  .batch-flow-branches li::before {
+    top: 0;
+    height: 15px;
+    border-left: 1px solid var(--batch-rail);
+  }
+
+  .batch-flow-branches li::after {
+    box-sizing: border-box;
+    top: 10px;
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--batch-accent);
+    border-bottom: 1px solid var(--batch-accent);
+    transform: translateX(-3px) rotate(45deg);
+  }
+
+  .batch-flow-branches span { display: block; color: var(--editorial-copy); }
+  .batch-flow-branches b {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--batch-accent);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .batch-flow-branches b::before {
+    content: "";
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    align-self: center;
+    border-radius: 50%;
+    background: currentColor;
+  }
+</style>
