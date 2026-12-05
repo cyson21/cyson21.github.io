@@ -34,5 +34,5 @@ test('five professional cases support list–detail–list navigation and retain
     await page.goBack();
     await page.getByRole('link', { name: '실무 사례 목록', exact: true }).click();
   }
-  await expect(page.getByRole('heading', { name: '그룹별 사용자 기록이 뒤섞인 문제' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '그룹별 사용자 조회·삭제 오류' })).toBeVisible();
 });
