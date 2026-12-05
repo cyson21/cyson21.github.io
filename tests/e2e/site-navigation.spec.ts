@@ -42,7 +42,13 @@ test('project results stay with the verification methods instead of positional c
     await page.goto(`/projects/${slug}/`);
     await expect(page.locator('#evidence .evidence')).toHaveCount(3);
     await expect(page.locator('#evidence .test-result')).toHaveCount(0);
-    await expect(page.locator('#verification .verification-result > .verification-outcome')).toHaveCount(slug === 'enterprise-policy-rag' ? 5 : 3);
+    await expect(page.locator('#verification .verification-results .verification-result > .verification-outcome')).toHaveCount(slug === 'enterprise-policy-rag' ? 5 : 3);
+    if (slug === 'stockrush') {
+      const localRun = page.locator('#verification > .verification-result');
+      await expect(localRun).toContainText('별도 로컬 실행 기록');
+      await localRun.getByText('실행 방법과 근거', {exact: true}).click();
+      await expect(localRun.getByRole('link', {name: '로컬 실행 방법과 기록'})).toHaveAttribute('href', /[a-f0-9]{40}\/docs\/runbooks\/local-e2e\.md#kafka-outage-recovery$/);
+    }
   }
 });
 

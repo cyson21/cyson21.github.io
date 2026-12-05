@@ -23,8 +23,8 @@ import { profile, resumeHighlights } from '../data/site';
             {[resumeHighlights[0], resumeHighlights[1], resumeHighlights[5]].map((item) => <li>{item}</li>)}
           </ul>
         </div>
-        <nav class="hero-case-links" aria-label="대표 실무 사례">
-          <h2>대표 실무 사례</h2>
+        <nav class="hero-case-links" aria-labelledby="hero-case-label">
+          <p id="hero-case-label" class="hero-case-label">대표 실무 사례</p>
           <ul>
             <li><a href="/portfolio/cases.html#work-purchase">주문·결제 처리 순서 개선 <ArrowRight size={16} aria-hidden="true" /></a></li>
             <li><a href="/portfolio/cases.html#work-batch">배치 중복 실행 제어·누락 모니터링 <ArrowRight size={16} aria-hidden="true" /></a></li>
@@ -150,9 +150,11 @@ import { profile, resumeHighlights } from '../data/site';
     padding-top: 16px;
   }
 
-  .hero-case-links h2 {
+  .hero-case-label {
     margin: 0;
     font-size: var(--text-label);
+    font-weight: 680;
+    line-height: 1.25;
   }
 
   .hero-case-links ul {
