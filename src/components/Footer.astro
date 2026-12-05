@@ -1,4 +1,4 @@
 ---
 import { renderFooter } from '../lib/site-navigation.mjs';
 ---
-<Fragment set:html={renderFooter()} />
+<Fragment set:html={renderFooter(Astro.url.pathname)} />

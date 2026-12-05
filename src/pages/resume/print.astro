@@ -1,4 +1,7 @@
 ---
 import approvedResume from '../../data/resume-approved.html?raw';
 ---
-<Fragment set:html={approvedResume} />
+<Fragment set:html={approvedResume.replace(
+  'href="https://cyson21.github.io/portfolio/">포트폴리오</a>',
+  'href="https://cyson21.github.io/work/">포트폴리오</a>',
+)} />

@@ -63,7 +63,7 @@ assert.match(cCss, /--project-meta-copy:\s*#5d5861/i);
 assert.match(cCss, /--warning-result-copy:\s*#6b5939/i);
 assert.match(cCss, /--pagination-label-copy:\s*#5d5861/i);
 
-assert.match(footer, /renderFooter\(\)/, 'Native footer must use the shared renderer');
+assert.match(footer, /renderFooter\(Astro\.url\.pathname\)/, 'Native footer must use the shared renderer');
 assert.match(sharedChromeCss, /var\(--footer-muted-copy,/, 'Shared footer must retain muted theme color');
 assert.match(sharedChromeCss, /var\(--footer-link-copy,/, 'Shared footer links must retain theme color');
 assert.match(sharedChromeCss, /var\(--footer-faint-copy,/, 'Shared copyright must retain theme color');

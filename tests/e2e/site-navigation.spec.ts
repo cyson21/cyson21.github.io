@@ -22,7 +22,9 @@ for (const width of [390, 994]) {
       if (width === 390) await header.getByRole('button', {name: '주 메뉴 열기'}).click();
       await expect(header.locator('nav a')).toHaveText(['경력·이력서', '실무 사례', '개인 프로젝트']);
       const destinations = await header.locator('nav a').evaluateAll(links => links.map(link => link.getAttribute('href')));
-      expect(destinations).toEqual(['/experience/', '/portfolio/', '/projects/']);
+      const workPath = path.startsWith('/projects/') ? '/work/' : '/portfolio/';
+      expect(destinations).toEqual(['/experience/', workPath, '/projects/']);
+      await expect(footer.getByRole('link', { name: '실무 사례', exact: true })).toHaveAttribute('href', workPath);
       await expect(footer.getByRole('heading')).toHaveText(['페이지', '제출 자료', '연락·외부 링크']);
       await expect(footer.locator('a[download]')).toHaveCount(1);
       await expect(footer.getByRole('link', {name: '이력서 PDF 다운로드', exact: true})).toHaveAttribute('download', /\.pdf$/);
