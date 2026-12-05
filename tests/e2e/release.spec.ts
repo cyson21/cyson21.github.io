@@ -18,7 +18,10 @@ test('release robots and sitemap expose only public routes', async ({ request })
   const sitemap = await request.get('/sitemap.xml'); expect(sitemap.ok()).toBeTruthy();
   const body = await sitemap.text();
   const locations = Array.from(body.matchAll(/<loc>([^<]+)<\/loc>/g)).flatMap(match => match[1] ? [match[1]] : []);
-  expect(locations).toHaveLength(10);
+  expect(locations).toHaveLength(16);
+  expect(locations).toContain(`${releaseOrigin}/work/`);
+  const cases = locations.filter((location) => location.startsWith(`${releaseOrigin}/field-notes/`));
+  expect(cases).toHaveLength(5);
   expect(locations.every(location => location.startsWith(`${releaseOrigin}/`))).toBeTruthy();
   expect(locations).toContain(`${releaseOrigin}/portfolio/`); expect(locations).toContain(`${releaseOrigin}/experience/`);
   expect(body).not.toContain('/resume/print/'); expect(body).not.toContain('/404');

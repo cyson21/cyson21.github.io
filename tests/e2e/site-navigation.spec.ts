@@ -1,10 +1,20 @@
 import { expect, test } from '@playwright/test';
-const paths = ['/', '/experience/', '/portfolio/', '/portfolio/cases.html', '/projects/', '/projects/stockrush/', '/projects/member-event-consistency/', '/projects/enterprise-policy-rag/', '/projects/ai-gateway/', '/projects/cdc-data-platform/', '/projects/fashion-personalization-platform/', '/404.html'];
+const paths = ['/', '/experience/', '/work/', '/field-notes/order-payment/', '/portfolio/', '/portfolio/cases.html', '/projects/', '/projects/stockrush/', '/projects/member-event-consistency/', '/projects/enterprise-policy-rag/', '/projects/ai-gateway/', '/projects/cdc-data-platform/', '/projects/fashion-personalization-platform/', '/404.html'];
 for (const width of [390, 994]) {
   test(`page and utility navigation share one vocabulary and placement at ${width}px`, async ({ page }) => {
     await page.setViewportSize({width, height: 921});
     for (const path of paths) {
       await page.goto(path);
+      if (['/', '/experience/', '/work/', '/field-notes/order-payment/'].includes(path)) {
+        const header = page.locator('.editorial-header');
+        const footer = page.locator('.editorial-footer');
+        await expect(header.getByRole('navigation').getByRole('link')).toHaveText(path === '/' ? ['경력', '대표 작업'] : ['경력', '실무 사례']);
+        await expect(header.getByRole('link', { name: '이력서 PDF' })).toHaveAttribute('href', '/downloads/resume.pdf');
+        await expect(footer.getByRole('link', { name: '개인 프로젝트' })).toHaveAttribute('href', '/projects/');
+        await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/cyson21');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), path).toBeFalsy();
+        continue;
+      }
       const header = page.locator('.site-chrome-header');
       const footer = page.locator('.site-chrome-footer');
       await expect(header).toHaveCount(1);

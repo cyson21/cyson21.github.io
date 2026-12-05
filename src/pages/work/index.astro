@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { fieldNotes } from '../../data/field-notes';
+---
+<BaseLayout editorial title="실무 사례" description="이엠캐스트 교육 SaaS에서 맡은 백엔드 개발과 운영 사례입니다.">
+  <div class="editorial-frame editorial-inner">
+    <a class="editorial-back" href="/">홈</a>
+    <header class="editorial-intro">
+      <h1>실무 사례</h1>
+      <p>이엠캐스트 교육 SaaS에서 맡은 백엔드 개발·운영 사례입니다.</p>
+    </header>
+    <ul class="editorial-case-grid" aria-label="실무 사례 목록">
+      {fieldNotes.map((note) => (
+        <li>
+          <a class="editorial-case-tile" href={note.path}>
+            <p>{note.category}</p>
+            <h2>{note.title}</h2>
+            <span>{note.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

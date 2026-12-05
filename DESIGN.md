@@ -19,6 +19,11 @@ colors:
   line: "#dce3eb"
   line-strong: "#a7b4c4"
 typography:
+  editorial:
+    fontFamily: 'Portfolio Pretendard, Pretendard, sans-serif'
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.62
   display:
     fontFamily: '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif'
     fontSize: "44px"
@@ -205,3 +210,9 @@ Integrated document sections now share the project card treatment: white surface
 ## Document structure revision · 2026-10-04
 
 The existing Quiet Slate identity is retained. Portfolio introduction follows one vertical reading path. The personal project index contains six short linked entries; repeated results, capabilities and scope summaries are consolidated into each project detail. The two-page resume dedicates one page to each employer. The three-page career description presents current platform work, operational contributions and previous-company projects. Print geometry and the independent screen styles remain separate.
+
+## 2026-12-05 승인 화면
+
+홈과 경력, 실무 목록·상세는 웜화이트 바탕에 짙은 녹색을 사용한다. 이름과 페이지 제목은 로컬 Pretendard Variable로 표시하고, 홈에서 짙은 면은 경력과 대표 작업 두 카드에 집중한다. 경력에서는 회사·기간·직무를 함께 보여준 뒤 담당 범위와 주요 기여를 읽도록 구성한다. 실무 상세는 공개 사례 데이터의 문제·기여·검증 내용을 이어서 보여주고, 관련 흐름만 짙은 도식으로 강조한다.
+
+이 화면의 새 진입점은 Astro의 `/work/`와 `/field-notes/`에 있다. 상세에서 기존 `/portfolio/cases.html` 근거 앵커로 연결한다. 이전 포트폴리오 URL, 개인 프로젝트, 이력서 PDF는 기존 자산에서 제공한다.

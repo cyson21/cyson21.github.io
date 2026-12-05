@@ -117,7 +117,7 @@ test('Korean interface labels use the text font rather than the code font', asyn
 });
 
 test('detail pages expose an explicit route back to the portfolio home', async ({ page }) => {
-  for (const route of ['/projects/stockrush/', '/experience/']) {
+  for (const route of ['/projects/stockrush/']) {
     await page.goto(route);
     await expect(page.locator('.site-chrome-brand')).toHaveAttribute('href', '/');
     await expect(page.locator('.site-chrome-footer').getByRole('link', {name: '홈', exact: true})).toHaveAttribute('href', '/');
@@ -127,17 +127,18 @@ test('detail pages expose an explicit route back to the portfolio home', async (
 test('experience page unifies the résumé summary and career evidence', async ({ page }) => {
   await page.goto('/experience/');
   await expect(page.getByRole('heading', { name: '경력·이력서' })).toBeVisible();
-  await expect(page.locator('.site-chrome-footer').getByRole('link', {name: '이력서 PDF 다운로드', exact: true})).toHaveAttribute('href', '/downloads/resume.pdf');
-  await expect(page.locator('.page-intro .lede')).toContainText('전체 경력');
+  await expect(page.locator('.editorial-header').getByRole('link', {name: '이력서 PDF', exact: true})).toHaveAttribute('href', '/downloads/resume.pdf');
+  await expect(page.getByRole('main').getByRole('link', { name: '홈', exact: true })).toHaveAttribute('href', '/');
+  await expect(page.locator('.editorial-intro > p')).toContainText('전체 경력');
   await expect(page.locator('main').getByRole('link', {name: '이력서 PDF 다운로드', exact: true})).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: '주요 기여' })).toHaveCount(2);
+  await expect(page.locator('dl[aria-label="주요 기여"]')).toHaveCount(2);
   const currentExperience = page.locator('.experience-entry').first();
   await expect(currentExperience.getByRole('heading', { name: '이엠캐스트(주)' })).toBeVisible();
-  expect(await currentExperience.locator('.responsibilities li').count()).toBeGreaterThan(0);
+  expect(await currentExperience.locator('.responsibilities dt').count()).toBeGreaterThan(0);
   await expect(currentExperience).not.toContainText('복합 식별자');
   await expect(currentExperience).not.toContainText('중복 실행');
   const previousExperience = page.locator('.experience-entry').nth(1);
-  await expect(previousExperience.locator('.responsibilities li')).toHaveCount(4);
+  await expect(previousExperience.locator('.responsibilities dt')).toHaveCount(4);
   await expect(previousExperience).toContainText('서울시 실시간 도시데이터');
   await expect(previousExperience).toContainText('인파관리 시스템');
   await expect(currentExperience).not.toContainText(/자격증명|액세스 키|CDN/);
@@ -182,19 +183,13 @@ test('resume route redirects to the unified experience page', async ({ page }) =
   }
 });
 
-test('home navigation prioritizes career and labels personal projects', async ({ page, isMobile }) => {
+test('home navigation links to both cards and keeps personal projects discoverable', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[aria-labelledby="experience-title"]')).toHaveCount(0);
-  await expect(page.locator('#featured-projects')).toHaveCount(0);
-  if (isMobile) {
-    await page.getByRole('button', { name: '주 메뉴 열기' }).click();
-  }
-  const navigation = page.getByRole('navigation', { name: isMobile ? '주 메뉴' : '주 메뉴' });
-  const links = navigation.getByRole('link');
-  await expect(links).toHaveText(['경력·이력서', '실무 사례', '개인 프로젝트']);
-  await expect(links.nth(0)).toHaveAttribute('href', '/experience/');
-  await expect(links.nth(1)).toHaveAttribute('href', '/portfolio/');
-  await expect(links.nth(2)).toHaveAttribute('href', '/projects/');
+  const links = page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link');
+  await expect(links).toHaveText(['경력', '대표 작업']);
+  await expect(links.nth(0)).toHaveAttribute('href', '#career');
+  await expect(links.nth(1)).toHaveAttribute('href', '#cases');
+  await expect(page.locator('footer').getByRole('link', { name: '개인 프로젝트' })).toHaveAttribute('href', '/projects/');
 });
 
 test('projects page heading levels do not skip from h1 to h3', async ({ page }) => {

@@ -295,5 +295,23 @@
     "owner": "Son Chanyang",
     "usage": "Shared website navigation and footer",
     "approvedAt": "2026-11-10"
+  },
+  {
+    "output": "public/fonts/PretendardVariable.woff2",
+    "sourceProject": "orioncactus/pretendard@v1.3.9",
+    "sourcePath": "packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+    "sha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
+    "owner": "Pretendard contributors",
+    "usage": "Local typeface for the public editorial portfolio",
+    "approvedAt": "2026-12-05"
+  },
+  {
+    "output": "public/fonts/Pretendard-OFL.txt",
+    "sourceProject": "orioncactus/pretendard@v1.3.9",
+    "sourcePath": "LICENSE",
+    "sha256": "3b8ac478fa32708ecd929cd7eae8cc32aba1710ca8ec95386d0db9db89ce57dd",
+    "owner": "Pretendard contributors",
+    "usage": "SIL Open Font License and Pretendard attribution",
+    "approvedAt": "2026-12-05"
   }
 ]

@@ -1,0 +1,11 @@
+---
+import { profile } from '../data/site';
+---
+<footer class="editorial-footer editorial-frame" id="contact">
+  <span>© {profile.name}</span>
+  <nav aria-label="하단 페이지">
+    <a href="/projects/">개인 프로젝트</a>
+    <a href={`mailto:${profile.email}`}>이메일</a>
+    <a href={profile.github}>GitHub</a>
+  </nav>
+</footer>

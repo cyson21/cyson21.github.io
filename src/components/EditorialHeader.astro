@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/site';
+
+const path = Astro.url.pathname;
+const home = path === '/';
+const career = path === '/experience/';
+const work = path.startsWith('/work/') || path.startsWith('/field-notes/');
+---
+<header class="editorial-header editorial-frame">
+  <a class="editorial-brand" href="/" aria-label="손찬양 · 홈">{profile.name}</a>
+  <nav class="editorial-nav" aria-label="주 메뉴">
+    <a href={home ? '#career' : '/experience/'} aria-current={career ? 'page' : undefined}>경력</a>
+    <a href={home ? '#cases' : '/work/'} aria-current={work ? 'page' : undefined}>{home ? '대표 작업' : '실무 사례'}</a>
+  </nav>
+  <a class="editorial-resume" href={profile.resumePath} download="손찬양_이력서.pdf">이력서 PDF</a>
+</header>

@@ -1,4 +1,9 @@
 # Keep SHA-256-approved public text assets byte-stable on Windows.
-/public/portfolio/index.html text eol=lf
 /public/themes/*.css text eol=lf
 /public/icons/favicon.svg text eol=lf
+/public/portfolio/*.html text eol=lf
+/public/portfolio/assets/**/*.css text eol=lf
+/public/portfolio/assets/**/*.js text eol=lf
+/public/portfolio/assets/**/*.txt text eol=lf
+/public/fonts/*.txt text eol=lf
+/src/content/projects/*.md text eol=lf
