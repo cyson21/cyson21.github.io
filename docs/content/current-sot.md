@@ -2,12 +2,12 @@
 
 ## 현재 운영
 
-- 공개 제출 문서는 [이력서 PDF](https://cyson21.github.io/downloads/resume.pdf) 한 부다. 회사·기간 등 공통 사실은 `src/data/site.ts`, 이력서 문안은 `src/data/resume-print.ts`, PDF 출력은 `src/pages/resume/print.astro`에서 관리한다.
+- 공개 제출 문서는 [이력서 PDF](https://cyson21.github.io/downloads/resume.pdf) 한 부다. 2026-12-05 승인한 이력서 문안과 레이아웃은 `src/data/resume-approved.html`, PDF 출력 경로는 `src/pages/resume/print.astro`에서 관리한다. 웹 경력 소개의 공통 사실은 `src/data/site.ts`에서 별도 관리한다.
 - 원티드는 기본 내장 이력서만 운영한다. 공개 이력서 PDF를 원티드에 첨부하지 않는다.
 - 실무 상세 사례와 개인 프로젝트는 [웹 포트폴리오](https://cyson21.github.io/portfolio/)에서 다룬다. 실무 목록·상세는 `src/data/professional-case-narratives.json`과 `generate:portfolio`를 사용한다.
 - 2026-11-20 결정에 따라 경력기술서의 별도 운영을 중단했다. 웹사이트와 이력서 PDF에서 다운로드 안내를 제거했다. 기존 경력기술서 파일과 출력 소스는 현재 저장소에 남아 있다.
 
-## 경력 문서 편집 원칙 · 사용자 지시 2026-11-17
+## 과거 경력 문서 편집 원칙 · 2026-11-17 (보관 기록)
 
 이력서·경력기술서·채용 플랫폼 경력과 웹 경력 소개를 새로 쓰거나 수정할 때, 이엠캐스트 경력에 개별 버그 수정 사례를 넣지 않는다. 배치 오류·중복 실행 해결, 복합 식별자 오류, 저장 상태 재검증, 주문·결제 락·커밋 경계 수정 등을 경력 성과·프로젝트·핵심 기여로 다시 사용하지 않는다. 여러 번 재작성하더라도 이 기준을 유지한다.
 

@@ -154,16 +154,16 @@ test('print résumé focuses on professional history within two pages', async ({
   const sheets = page.locator('main > .sheet');
   await expect(sheets).toHaveCount(2);
   await expect(sheets.first().getByRole('heading', { name: '이엠캐스트(주)' })).toBeVisible();
-  await expect(sheets.first().locator('.skills')).toBeVisible();
+  await expect(sheets.first().getByRole('list').first()).toBeVisible();
   await expect(sheets.first().locator('.personal')).toHaveCount(0);
   await expect(sheets.nth(1).getByRole('heading', { name: '주식회사 화이트스캔' })).toBeVisible();
-  await expect(sheets.nth(1).locator('.project')).toHaveCount(4);
+  await expect(sheets.nth(1).locator('.topic')).toHaveCount(2);
   await expect(page.getByRole('heading', { name: '개인 프로젝트', exact: true })).toHaveCount(0);
   await expect(page.locator('.personal')).toHaveCount(0);
-  // A4 at 96 CSS px/in minus the template's 14 mm top and bottom margins.
+  // A4 at 96 CSS px/in; the approved sheet includes its own padding.
   for (const sheet of await sheets.all()) {
     const height = await sheet.evaluate(element => element.getBoundingClientRect().height);
-    expect(height).toBeLessThanOrEqual((297 - 28) * 96 / 25.4);
+    expect(height).toBeLessThanOrEqual(297 * 96 / 25.4);
   }
 });
 
