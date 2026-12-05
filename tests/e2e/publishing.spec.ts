@@ -48,7 +48,7 @@ test('print resume exposes exactly two ready sheets and stays noindex', async ({
   await expect(page.locator('main > .sheet').last()).toHaveAttribute('aria-label', '이력서 2페이지');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
   await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '포트폴리오', exact: true })).toHaveAttribute('href', 'https://cyson21.github.io/portfolio/');
+  await expect(page.getByRole('link', { name: '포트폴리오', exact: true })).toHaveAttribute('href', 'https://cyson21.github.io/work/');
 });
 
 test('first resume sheet presents core skills and sustained professional responsibilities', async ({ page }) => {
