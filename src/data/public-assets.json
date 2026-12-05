@@ -57,10 +57,10 @@
     "output": "public/downloads/resume.pdf",
     "sourceProject": "portfolio-web",
     "sourcePath": "/resume/print/",
-    "sha256": "c9773ea15b8857af6964e63dc82b5978d5f3ebdbd4db0d522f6ae3f92f284a16",
+    "sha256": "04ac9d3da1efe37bcdd40d067bf274ad541648971728eb7b5606a746948f4ec1",
     "owner": "Son Chanyang",
     "usage": "Public two-page resume with core skills and professional responsibilities",
-    "approvedAt": "2026-11-23"
+    "approvedAt": "2026-12-05"
   },
   {
     "output": "public/icons/favicon.svg",
