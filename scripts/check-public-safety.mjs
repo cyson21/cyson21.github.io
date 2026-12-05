@@ -228,6 +228,14 @@ for (const directory of scanRoots) {
       scanText(path);
     } else if (extension === '.pdf') {
       scanPdf(path);
+    } else if (extension === '.woff2') {
+      const output = path.startsWith(dist + sep)
+        ? 'public/' + relative(dist, path).split(sep).join('/')
+        : displayPath(path);
+      const header = readFileSync(path).subarray(0, 4).toString('ascii');
+      if (!manifestByOutput.has(output) || header !== 'wOF2') {
+        findings.push(`${displayPath(path)}: invalid or unapproved WOFF2 font`);
+      }
     } else if (!approvedBinaryExtensions.has(extension)) {
       findings.push(`${displayPath(path)}: unsupported file type ${extension || '(none)'}`);
     }

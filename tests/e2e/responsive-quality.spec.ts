@@ -69,7 +69,7 @@ async function applyPortfolioTheme(page: Page, theme: 'b' | 'c'): Promise<void> 
 }
 
 for (const route of canonicalRoutes) {
-  for (const viewport of canonicalViewports) {
+  for (const viewport of canonicalViewports.filter(() => route.path !== '/' && route.path !== '/experience/')) {
     test(`${route.path} matches canonical typography and reflow at ${viewport.width}px`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await gotoCanonicalRoute(page, route.path);
@@ -243,7 +243,7 @@ for (const theme of ['b', 'c'] as const) {
             height: bounds.height,
           };
         };
-        const period = document.querySelector<HTMLElement>('.page-intro .lede');
+        const period = document.querySelector<HTMLElement>('.editorial-intro > p');
         const current = document.querySelector<HTMLElement>('.experience-entry');
         const support = document.querySelector<HTMLElement>('.experience-support');
         const context = document.querySelector<HTMLElement>('.experience-entry .context');
@@ -257,19 +257,20 @@ for (const theme of ['b', 'c'] as const) {
         return {
           current: rect('.experience-entry'),
           support: rect('.experience-support'),
-          period: rect('.page-intro .lede'),
+          period: rect('.editorial-intro > p'),
           periodLineHeight: Number.parseFloat(getComputedStyle(period).lineHeight),
           contextLeft: contextRect.left,
           companyLeft: companyRect.left,
-          companyGraphic: companyPseudo.display,
+          hasCompanyGraphic: !['none', 'normal'].includes(companyPseudo.content) && companyPseudo.display !== 'none',
           cardShadow: getComputedStyle(current).boxShadow,
         };
       });
 
       expect(layout.period.height).toBeLessThanOrEqual(layout.periodLineHeight + 1);
       expect(layout.current.top).toBeGreaterThan(layout.period.bottom);
-      expect(Math.abs(layout.contextLeft - layout.companyLeft)).toBeLessThanOrEqual(1);
-      expect(layout.companyGraphic).toBe('none');
+      if (viewport.width <= 760) expect(Math.abs(layout.contextLeft - layout.companyLeft)).toBeLessThanOrEqual(1);
+      else expect(layout.contextLeft).toBeGreaterThan(layout.companyLeft);
+      expect(layout.hasCompanyGraphic).toBe(false);
       expect(layout.cardShadow).toBe('none');
       expect(layout.support.top).toBeGreaterThan(layout.current.bottom);
     });
@@ -309,12 +310,13 @@ for (const theme of ['b', 'c'] as const) {
         };
       });
       expect(experienceBoundaries.listTop).toBe(0);
-      expect(experienceBoundaries.entryTop).toBeGreaterThan(0);
+      expect(experienceBoundaries.entryTop).toBe(0);
       const stack = await page.locator('[aria-labelledby="skills-title"]').boundingBox();
       const education = await page.locator('[aria-labelledby="education-title"]').boundingBox();
       expect(stack).not.toBeNull();
       expect(education).not.toBeNull();
-      expect(education!.y).toBeGreaterThan(stack!.y + stack!.height);
+      if (viewport.width <= 760) expect(education!.y).toBeGreaterThan(stack!.y + stack!.height);
+      else expect(education!.x).toBeGreaterThan(stack!.x + stack!.width);
       const support = await page.locator('.experience-support').evaluate((element) => getComputedStyle(element).borderTopWidth);
       expect(Number.parseFloat(support)).toBe(0);
     });

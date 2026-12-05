@@ -1,9 +1,12 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EditorialHeader from '../components/EditorialHeader.astro';
+import EditorialFooter from '../components/EditorialFooter.astro';
 import { getReleaseOrigin } from '../lib/release-origin';
 import { profile } from '../data/site';
 import '../styles/global.css';
+import '../styles/editorial-portfolio.css';
 
 interface Props {
   title: string;
@@ -12,11 +15,12 @@ interface Props {
   imageAlt?: string;
   article?: boolean;
   mainClass?: string;
+  editorial?: boolean;
   updatedAt?: Date;
   robots?: 'noindex,nofollow' | 'noindex,follow';
 }
 
-const { title, description, image, imageAlt = '손찬양 백엔드 개발자 포트폴리오', article = false, mainClass = '', updatedAt, robots } = Astro.props;
+const { title, description, image, imageAlt = '손찬양 백엔드 개발자 포트폴리오', article = false, mainClass = '', editorial = false, updatedAt, robots } = Astro.props;
 const siteUrl = getReleaseOrigin(import.meta.env);
 const isPublicRelease = Boolean(siteUrl);
 const robotsContent = robots ?? (isPublicRelease ? 'index,follow,max-image-preview:large' : 'noindex,nofollow');
@@ -66,7 +70,7 @@ const structuredData = title === '손찬양'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f0f4f8" />
+    <meta name="theme-color" content={editorial ? "#faf9f6" : "#f0f4f8"} />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content={robotsContent} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -91,13 +95,13 @@ const structuredData = title === '손찬양'
     {imageUrl && <meta name="twitter:image:alt" content={socialImageAlt} />}
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
-  <body class:list={['site-body', mainClass && `${mainClass}-body`]}>
+  <body class:list={['site-body', mainClass && `${mainClass}-body`, editorial && 'editorial-surface']}>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
-    <Header currentPath={Astro.url.pathname} />
+    {editorial ? <EditorialHeader /> : <Header currentPath={Astro.url.pathname} />}
     <main id="main-content" class:list={['page-main', mainClass]} tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {editorial ? <EditorialFooter /> : <Footer />}
     <script>
       document.querySelector<HTMLAnchorElement>('.skip-link')?.addEventListener('click', () => {
         requestAnimationFrame(() => document.querySelector<HTMLElement>('#main-content')?.focus());

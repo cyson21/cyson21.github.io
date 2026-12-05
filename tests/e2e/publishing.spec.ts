@@ -25,7 +25,7 @@ test('custom 404 renders useful content and remains noindex', async ({ page }) =
 
 test('experience page links to a valid two-page resume PDF', async ({ page, request }) => {
   await page.goto('/experience/');
-  await expect(page.locator('.site-chrome-footer').getByRole('link', { name: '이력서 PDF 다운로드', exact: true })).toHaveAttribute('href', '/downloads/resume.pdf');
+  await expect(page.locator('.editorial-header').getByRole('link', { name: '이력서 PDF', exact: true })).toHaveAttribute('href', '/downloads/resume.pdf');
   const response = await request.get('/downloads/resume.pdf');
   expect(response.ok()).toBeTruthy();
   expect(response.headers()['content-type']).toContain('application/pdf');

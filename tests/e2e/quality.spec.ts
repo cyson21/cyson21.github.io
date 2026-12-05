@@ -63,7 +63,7 @@ for (const route of selectAuditRoutes([...publicAuditRoutes, { id: 'integrated-p
 
 test('mobile menu opens, traps no content, and closes after navigation', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile project only');
-  await page.goto('/');
+  await page.goto('/portfolio/');
   const menu = page.locator('.site-chrome-toggle');
   await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
