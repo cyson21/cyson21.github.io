@@ -20,9 +20,16 @@ import { profile, resumeHighlights } from '../data/site';
         <div class="hero-lede">
           <p class="hero-statement">{profile.statement}</p>
           <ul class="hero-highlights">
-            {[resumeHighlights[0], resumeHighlights[1], resumeHighlights[4]].map((item) => <li>{item}</li>)}
+            {[resumeHighlights[0], resumeHighlights[1], resumeHighlights[5]].map((item) => <li>{item}</li>)}
           </ul>
         </div>
+        <nav class="hero-case-links" aria-label="대표 실무 사례">
+          <h2>대표 실무 사례</h2>
+          <ul>
+            <li><a href="/portfolio/cases.html#work-purchase">주문·결제 처리 순서 개선 <ArrowRight size={16} aria-hidden="true" /></a></li>
+            <li><a href="/portfolio/cases.html#work-batch">배치 중복 실행 제어·누락 모니터링 <ArrowRight size={16} aria-hidden="true" /></a></li>
+          </ul>
+        </nav>
         <div class="button-row hero-actions">
           <a class="button button--secondary" href="/experience/">경력·이력서 <ArrowRight size={18} aria-hidden="true" /></a>
           <a class="button" href="/portfolio/">실무 사례 <ArrowRight size={18} aria-hidden="true" /></a>
@@ -133,6 +140,41 @@ import { profile, resumeHighlights } from '../data/site';
   .hero-actions {
     margin-top: 4px;
     min-width: 0;
+  }
+
+  .hero-case-links {
+    display: grid;
+    gap: 8px;
+    max-width: 42ic;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  .hero-case-links h2 {
+    margin: 0;
+    font-size: var(--text-label);
+  }
+
+  .hero-case-links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-case-links a {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-size: var(--text-body);
+    font-weight: 650;
+  }
+
+  .hero-case-links a svg {
+    flex: none;
   }
 
   @media (max-width: 959px) {
