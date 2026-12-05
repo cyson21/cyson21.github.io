@@ -7,10 +7,35 @@ import {
   skillGroups,
 } from '../../data/site';
 
-const currentExperience = experiences[0];
-if (!currentExperience) {
-  throw new Error('경력·이력서 페이지에는 현재 경력 항목이 필요합니다.');
+const [emcast, ...previousExperiences] = experiences;
+if (!emcast || emcast.company !== '이엠캐스트(주)') {
+  throw new Error('경력·이력서 페이지에는 이엠캐스트 경력 항목이 필요합니다.');
 }
+
+// Public web summary only; leave the separate résumé and career-document sources intact.
+const currentExperience = {
+  ...emcast,
+  context: '기업용 리테일 교육 SaaS 플랫폼의 백엔드 개발·운영을 담당하며, 10곳 이상의 고객사를 직접 맡아 고객별 요구사항을 서비스에 반영했습니다.',
+  responsibilities: [
+    {
+      title: '백엔드 및 MSA 개발',
+      description: 'Java·Spring Boot로 고객사별 서비스 로직과 REST API를 개발하고, Spring Cloud 기반 마이크로서비스(MSA) 간 연동을 담당했습니다. RabbitMQ로 발송 요청 접수와 후속 결과 처리를 분리하는 작업에 참여했습니다.',
+    },
+    {
+      title: '데이터베이스 개발 및 성능 개선',
+      description: 'JPA·QueryDSL 기반 MySQL 조회와 쿼리 성능을 개선하고, 트랜잭션을 관리했습니다. Redis를 활용해 고객사별 데이터 처리와 통계 갱신을 안정화했습니다.',
+    },
+    {
+      title: 'DevOps 및 서비스 운영',
+      description: 'AWS CodeDeploy 기반 블루/그린 배포 운영 및 배포 실패 시 자동 롤백 흐름 관리. AWS·Docker 환경을 운영하고 CloudWatch·Slack 등으로 이상을 감지해 대응했습니다.',
+    },
+    {
+      title: 'AI 에이전트 활용 개발',
+      description: 'AI 에이전트에 작업을 나누는 개발 흐름을 구성하고, 자동 테스트와 직접 검토로 결과를 검증했습니다. 요구사항에 맞는 화면 구현에도 AI를 활용했습니다.',
+    },
+  ],
+};
+const visibleExperiences = [currentExperience, ...previousExperiences];
 ---
 
 <BaseLayout
@@ -22,7 +47,7 @@ if (!currentExperience) {
   <section class="section experience-section">
     <div class="container experience-layout">
       <div class="experience-list" aria-label="경력 상세">
-        {experiences.map((experience) => (
+        {visibleExperiences.map((experience) => (
           <article class="experience-entry">
             <header>
               <div>

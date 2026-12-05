@@ -108,7 +108,10 @@ test('web professional narratives retain the same contribution scope as career P
     assert.ok(article.includes(item.title), `${item.anchor} title matches the canonical narrative`);
     assert.ok(article.includes(item.responsibility), `${item.anchor} retains contribution scope`);
     assert.ok(article.includes(item.result), `${item.anchor} retains the supported outcome`);
-    assert.doesNotMatch(article, /테스트 범위|테스트·확인 내용|확인하지 못했습니다/);
+    assert.ok(item.verification, `${item.anchor} defines the verified scope`);
+    const verification = article.match(/<dt>확인한 범위<\/dt><dd>([\s\S]*?)<\/dd>/)?.[1];
+    assert.equal(verification, item.verification, `${item.anchor} keeps verification separate from outcome`);
+    assert.doesNotMatch(article, /<dt>(?:테스트 범위|테스트·확인 내용)<\/dt>/);
   }
 });
 

@@ -141,9 +141,11 @@ test('experience page unifies the résumé summary and career evidence', async (
   await expect(previousExperience).toContainText('서울시 실시간 도시데이터');
   await expect(previousExperience).toContainText('인파관리 시스템');
   await expect(currentExperience).not.toContainText(/자격증명|액세스 키|CDN/);
-  await expect(currentExperience.locator('.context')).toHaveText(
-    '4인 개발팀에서 20개 이상의 기업 고객 서비스를 제공하는 B2B 리테일 교육 플랫폼의 백엔드 개발·운영을 담당했습니다.',
-  );
+  await expect(currentExperience.locator('.context')).toContainText('10곳 이상의 고객사를 직접 맡아');
+  await expect(currentExperience).not.toContainText(/플랫폼 2\.0|3\.0 전환/);
+  for (const signal of ['MSA', 'Redis', '자동 롤백', 'AI 에이전트']) {
+    await expect(currentExperience).toContainText(signal);
+  }
   await expect(page.locator('.experience-support .skill-groups:not(.project-skill-groups)')).toBeVisible();
   await expect(page.getByRole('heading', { name: '학력' })).toBeVisible();
 });
