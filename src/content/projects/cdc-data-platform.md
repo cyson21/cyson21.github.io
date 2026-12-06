@@ -166,7 +166,7 @@ next:
   - 세 부분을 이어서 처음부터 끝까지 흘려 보고, 재처리에 얼마나 걸리는지 재 보려고 합니다.
 links:
   github: https://github.com/cyson21/cdc-data-platform
-  design: https://github.com/cyson21/cdc-data-platform/blob/4523561b8ddac7ccd01f493952bd3e08018374ce/docs/portfolio/one-pager.md
+  design: https://github.com/cyson21/cdc-data-platform/blob/10b47052a16a1512ed5e707fc1b83cfe213e5d29/docs/portfolio/one-pager.md
   testReport: https://github.com/cyson21/cdc-data-platform/tree/4523561b8ddac7ccd01f493952bd3e08018374ce/tools/tests
 visual:
   kind: diagram
