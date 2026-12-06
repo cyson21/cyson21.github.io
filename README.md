@@ -9,7 +9,7 @@ Java·Spring 기반 API 개발·운영과 데이터 처리, 운영 안정화 경
 | 제출 자료 | 내용 | 다운로드 |
 |---|---|---|
 | 이력서 · 2쪽 | 회사별 담당 업무와 핵심 기여 요약 | [PDF](https://cyson21.github.io/downloads/resume.pdf) |
-| 포트폴리오 | 실무 문제 해결 상세와 별도 개인 프로젝트의 코드·테스트 근거 | [웹](https://cyson21.github.io/portfolio/) |
+| 실무 사례 | 실무에서 맡은 문제와 해결 과정 | [실무 사례](https://cyson21.github.io/work/) |
 
 ## 개인 프로젝트 · 공개 구현
 

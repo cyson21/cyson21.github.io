@@ -82,7 +82,7 @@ const toc = [
         {isStockRush ? (
           <>
             <h2>{data.problemTitle}</h2>
-            <p class="section-lede">주문·재고·결제가 서로 다른 서비스에 있어 이미 완료된 단계를 한 번에 되돌릴 수 없습니다. 결제가 실패하면 주문 Saga가 재고 예약을 해제하고, 발행하지 못한 이벤트는 Outbox에 보관합니다.</p>
+            <p class="section-lede">주문·재고·결제가 서로 다른 서비스에 있어 이미 완료된 단계를 한 번에 되돌릴 수 없습니다. 결제가 실패하면 주문 Saga가 재고 예약을 해제합니다. 주문 상태와 후속 이벤트를 같은 트랜잭션에서 저장하며, 이벤트는 Outbox에 먼저 기록한 뒤 Kafka로 발행합니다. 발행에 실패하면 다시 시도합니다.</p>
             <div class="stockrush-role">
               <h3>맡은 범위</h3>
               <p>주문 Saga, 서비스별 Outbox 발행기, 실패 이벤트를 다시 보내는 관리자 API를 구현했습니다. 서비스별 PostgreSQL 스키마를 구성하고, 게이트웨이의 OIDC/JWT 인증과 주문 서비스의 소유권 검사를 분리했습니다.</p>

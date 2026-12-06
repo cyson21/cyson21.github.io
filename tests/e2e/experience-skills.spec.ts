@@ -10,7 +10,7 @@ test('experience page presents professional skills without promoting personal pr
 
   const renderedSkills = await professionalSkills.locator('dd').allTextContents();
   expect(renderedSkills.flatMap((group) => group.split(', ')).sort()).toEqual([
-    'Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'Python', 'Django', 'FastAPI',
+    'Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'Python', 'Django',
     'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'ShedLock', 'Redisson', 'RabbitMQ',
     'AWS', 'Docker', 'Git', 'JUnit', 'Testcontainers', 'REST Docs',
   ].sort());

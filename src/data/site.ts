@@ -64,7 +64,7 @@ const experienceRecords = [
       const project = previousCompanyProjects.find(item => item.title === title)!;
       return { title: project.title, description: project.description };
     }),
-    stack: ['Java', 'Spring Boot', 'Python', 'Pandas', 'FastAPI', 'Django', 'SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker'],
+    stack: ['Java', 'Spring Boot', 'Python', 'Pandas', 'Django', 'SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'Docker'],
   },
 ] as const;
 
@@ -139,7 +139,7 @@ export const careerPeriod = `${formatMonth(experienceRecords.at(-1)?.start ?? ex
 export const skillGroups = [
   {
     label: '백엔드',
-    items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'Python', 'Django', 'FastAPI'],
+    items: ['Java', 'Spring Boot', 'Spring Data JPA', 'QueryDSL', 'Python', 'Django'],
   },
   {
     label: '데이터·메시징',
