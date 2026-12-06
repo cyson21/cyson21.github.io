@@ -183,7 +183,7 @@ next:
   - 사내 인증과 감사 로그를 붙이고, 실제 모델로 평가를 따로 쌓아 보려고 합니다.
 links:
   github: https://github.com/cyson21/enterprise-policy-rag
-  demo: https://enterprise-policy-rag.vercel.app
+  demo: https://cyson21.github.io/enterprise-policy-rag/
   adr: https://github.com/cyson21/enterprise-policy-rag/tree/d5f71c1501d3b9582d2e801eb5c656daf2c21fb4/docs/adr
   testReport: https://github.com/cyson21/enterprise-policy-rag/tree/d5f71c1501d3b9582d2e801eb5c656daf2c21fb4/tests
 visual:
